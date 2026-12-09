@@ -681,34 +681,6 @@
     ]
   },
   {
-    "id": "CY6001",
-    "nombre": "Introducción de Ciberseguridad",
-    "carrera": [],
-    "sistema": {
-      "teoria": {
-        "peso": 0.5,
-        "subNotas": {
-          "Examen Final": 0.6,
-          "Examen Parcial": 0.4
-        }
-      },
-      "laboratorio": {
-        "peso": 0.5,
-        "subNotas": {
-          "P1": 0.2,
-          "P2": 0.4,
-          "EC 1": 0.2,
-          "EC 2": 0.2
-        }
-      }
-    },
-    "created_by": null,
-    "created_at": "2026-07-11T17:08:08.383604+00:00",
-    "updated_at": "2026-09-29T00:41:44.696948+00:00",
-    "ciclo": null,
-    "etiquetas": []
-  },
-  {
     "id": "HH2101",
     "nombre": "Perú: Temas de la sociedad contemporánea",
     "carrera": [],
