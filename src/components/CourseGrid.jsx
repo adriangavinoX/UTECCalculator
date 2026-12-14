@@ -111,8 +111,11 @@ export const CourseGrid = ({
 
             {/* Escritorio / tablet: tarjeta */}
             {/* Toda la tarjeta abre el curso: el botón principal se estira sobre ella (after:inset-0);
-                la estrella y el lápiz van encima (relative z-10) para seguir funcionando */}
-            <article className={`relative hidden sm:flex h-full flex-col gap-4 bg-card p-5 rounded-xl border ${tono.borde} shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-md transition-[box-shadow,border-color] cursor-pointer`}>
+                la estrella y el lápiz van encima (relative z-10) para seguir funcionando.
+                Ojo: el botón NO debe llevar transform (p. ej. active:scale): lo volvería el bloque
+                contenedor de su ::after, la capa se encogería al presionar y el clic se perdería.
+                El efecto de presión va en la tarjeta. */}
+            <article className={`relative hidden sm:flex h-full flex-col gap-4 bg-card p-5 rounded-xl border ${tono.borde} shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-md active:scale-[0.99] transition-[box-shadow,border-color,transform] cursor-pointer`}>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap min-w-0">
                   <span className="num text-xs text-muted-foreground bg-muted rounded px-1.5 py-0.5">{curso.id}</span>
@@ -171,7 +174,7 @@ export const CourseGrid = ({
                   type="button"
                   onClick={() => onCalcular(curso)}
                   aria-label={`${tono.accion}: ${curso.nombre}`}
-                  className={`h-9 px-3.5 rounded-lg border text-sm font-medium shrink-0 transition active:scale-[0.97] cursor-pointer after:absolute after:inset-0 after:rounded-xl after:content-[''] ${tono.boton}`}
+                  className={`h-9 px-3.5 rounded-lg border text-sm font-medium shrink-0 transition-colors cursor-pointer after:absolute after:inset-0 after:rounded-xl after:content-[''] ${tono.boton}`}
                 >
                   {tono.accion}
                 </button>
