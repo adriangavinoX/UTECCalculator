@@ -260,6 +260,7 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
   const [id, setId] = useState('')
   const [nombre, setNombre] = useState('')
   const [etiquetas, setEtiquetas] = useState([])
+  const [creditos, setCreditos] = useState('')
   const [candado, setCandado] = useState(false)
   const [componentes, setComponentes] = useState([nuevoComponente()])
   const [partes, setPartes] = useState([nuevaParte('Teoría'), nuevaParte('Laboratorio')])
@@ -275,6 +276,7 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
       setId(cursoEditar.id)
       setNombre(cursoEditar.nombre)
       setEtiquetas(cursoEditar.etiquetas || [])
+      setCreditos(cursoEditar.creditos ? String(cursoEditar.creditos) : '')
       const sis = cursoEditar.sistema || {}
       if (sis.candado) {
         setCandado(true)
@@ -306,7 +308,7 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
         setPartes([nuevaParte('Teoría'), nuevaParte('Laboratorio')])
       }
     } else {
-      setId(''); setNombre(''); setEtiquetas([]); setCandado(false)
+      setId(''); setNombre(''); setEtiquetas([]); setCreditos(''); setCandado(false)
       setComponentes([nuevoComponente()])
       setPartes([nuevaParte('Teoría'), nuevaParte('Laboratorio')])
     }
@@ -333,7 +335,10 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
   const candadoNombresOk = id.trim() && nombre.trim() && partes.every((p) => p.nombre.trim() && nombresOkArr(p.componentes))
   const puedeGuardarCandado = candadoTotalOk && subnotasCandadoOk && candadoNombresOk
 
-  const puedeGuardar = (candado ? puedeGuardarCandado : puedeGuardarSimple) && !guardando
+  // Créditos: opcional; si se pone, entero entre 1 y 30
+  const creditosOk = creditos === '' || (/^\d+$/.test(creditos) && Number(creditos) >= 1 && Number(creditos) <= 30)
+
+  const puedeGuardar = (candado ? puedeGuardarCandado : puedeGuardarSimple) && creditosOk && !guardando
 
   const handleGuardar = async () => {
     if (!puedeGuardar) return
@@ -351,7 +356,12 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
     // Las etiquetas se envían si hay alguna o si el curso ya las tenía (para poder borrarlas).
     // Así, si la columna aún no existe en Supabase, guardar sin etiquetas sigue funcionando.
     const enviarEtiquetas = etiquetas.length > 0 || (esEdicion && Array.isArray(cursoEditar.etiquetas))
-    const payload = { id, nombre, candado, componentes, partes, ...(enviarEtiquetas ? { etiquetas } : {}) }
+    const enviarCreditos = creditos !== '' || (esEdicion && 'creditos' in cursoEditar)
+    const payload = {
+      id, nombre, candado, componentes, partes,
+      ...(enviarEtiquetas ? { etiquetas } : {}),
+      ...(enviarCreditos ? { creditos } : {}),
+    }
     const res = esEdicion ? await editarCurso(cursoEditar.id, payload) : await agregarCurso(payload)
     if (res.ok) {
       showToast(esEdicion ? 'Cambios guardados' : `Curso ${id.trim()} agregado`, 'success')
@@ -394,7 +404,7 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
           {/* Body */}
           <div className="relative z-10 flex-1 overflow-y-auto custom-scrollbar px-6 md:px-8 py-5 space-y-6">
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <label className="block text-xs text-primary font-bold mb-2">
                   Código {esEdicion && <span className="text-muted-foreground">(no editable)</span>}
@@ -406,6 +416,16 @@ export const CursoFormModal = ({ isOpen, onClose, onSaved, cursoEditar, cursosEx
                 <label className="block text-xs text-primary font-bold mb-2">Nombre del curso</label>
                 <input type="text" placeholder="Algoritmos y Estructuras de Datos" value={nombre} onChange={(e) => setNombre(e.target.value)}
                   className={`w-full px-3 py-2.5 ${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20 font-medium text-sm`} />
+              </div>
+              <div>
+                <label htmlFor="creditos-curso" className="block text-xs text-primary font-bold mb-2">
+                  Créditos <span className="text-muted-foreground font-medium">(opcional)</span>
+                </label>
+                <input id="creditos-curso" type="number" inputMode="numeric" min="1" max="30" step="1" placeholder="4"
+                  value={creditos} onChange={(e) => setCreditos(e.target.value.trim())}
+                  aria-invalid={!creditosOk}
+                  className={`w-full px-3 py-2.5 ${inputBase} ${creditosOk ? 'border-border' : 'border-danger'} focus:border-primary focus:ring-2 focus:ring-primary/20 font-medium text-sm`} />
+                {!creditosOk && <p className="text-xs text-danger mt-1">Entre 1 y 30</p>}
               </div>
             </div>
 

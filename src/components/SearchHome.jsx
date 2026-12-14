@@ -124,11 +124,14 @@ const CicloCard = ({ ciclo, onMiCiclo }) => {
         <span className="text-sm font-medium text-hero-muted">Mi ciclo</span>
         <span className="text-xs text-hero-muted">
           {ciclo.conNotas} de {ciclo.total} {ciclo.total === 1 ? 'curso' : 'cursos'} con notas
+          {ciclo.creditos > 0 && <> · {ciclo.creditos} créditos</>}
         </span>
       </div>
       <div className="flex items-end gap-3">
         <NumeroAnimado valor={ciclo.promedio} className="num text-5xl md:text-6xl leading-[0.9] font-semibold" />
-        <span className="text-sm text-hero-muted pb-1">promedio de lo que<br />llevas en tus cursos</span>
+        <span className="text-sm text-hero-muted pb-1">
+          {ciclo.ponderado ? <>promedio ponderado<br />por créditos</> : <>promedio de lo que<br />llevas en tus cursos</>}
+        </span>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {stats.map((st) => {
@@ -143,6 +146,13 @@ const CicloCard = ({ ciclo, onMiCiclo }) => {
           )
         })}
       </div>
+      {/* Solo si ya hay cursos con créditos pero falta alguno (si nadie tiene, no hace ruido) */}
+      {!ciclo.ponderado && ciclo.faltanCreditos > 0 && ciclo.faltanCreditos < ciclo.conNotas && (
+        <p className="text-xs text-hero-muted -mt-1">
+          Promedio simple: faltan los créditos de {ciclo.faltanCreditos}{' '}
+          {ciclo.faltanCreditos === 1 ? 'curso' : 'cursos'} para ponderarlo.
+        </p>
+      )}
       <button type="button" onClick={onMiCiclo} className="group self-start inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 decoration-hero-foreground/40 hover:decoration-hero-foreground cursor-pointer">
         Ver mis cursos
         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />

@@ -49,16 +49,26 @@ export const useCursoAdmin = () => {
       .slice(0, 20)
   }
 
-  // Solo se envían si el formulario las trae (así no falla si la columna aún no existe)
-  const camposEtiquetas = (cursoForm) =>
-    cursoForm.etiquetas === undefined ? {} : { etiquetas: limpiarEtiquetas(cursoForm.etiquetas) }
+  // Campos opcionales: solo se envían si el formulario los trae
+  // (así guardar no falla si la columna aún no existe en Supabase)
+  const camposOpcionales = (cursoForm) => ({
+    ...(cursoForm.etiquetas === undefined ? {} : { etiquetas: limpiarEtiquetas(cursoForm.etiquetas) }),
+    ...(cursoForm.creditos === undefined
+      ? {}
+      : { creditos: cursoForm.creditos === '' ? null : Math.round(Number(cursoForm.creditos)) }),
+  })
 
   const mensajeError = (err, porDefecto) => {
+    const msg = err.message || ''
     if (err.code === '23505') return mensajeDuplicado(err)
-    if ((err.message || '').includes('etiquetas')) {
+    if (err.code === '23514' && msg.includes('creditos')) return 'Los créditos deben estar entre 1 y 30.'
+    if (msg.includes('etiquetas')) {
       return 'Falta activar las etiquetas en Supabase: ejecuta supabase/etiquetas_cursos.sql'
     }
-    return err.message || porDefecto
+    if (msg.includes('creditos')) {
+      return 'Falta activar los créditos en Supabase: ejecuta supabase/creditos_cursos.sql'
+    }
+    return msg || porDefecto
   }
 
   const mensajeDuplicado = (err) => {
@@ -78,7 +88,7 @@ export const useCursoAdmin = () => {
         nombre: cursoForm.nombre.trim(),
         carrera: [],
         sistema: construirSistema(cursoForm),
-        ...camposEtiquetas(cursoForm),
+        ...camposOpcionales(cursoForm),
       })
       .select()
       .single()
@@ -102,7 +112,7 @@ export const useCursoAdmin = () => {
       .update({
         nombre: cursoForm.nombre.trim(),
         sistema: construirSistema(cursoForm),
-        ...camposEtiquetas(cursoForm),
+        ...camposOpcionales(cursoForm),
       })
       .eq('id', originalId)
       .select()

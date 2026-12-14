@@ -356,12 +356,24 @@ export const useCalculadora = () => {
   // Resumen "Mi ciclo": solo con los cursos de "Mis cursos"
   const mios = cursos.filter(esMio)
   const conNotas = mios.filter(c => estados[c.id].tipo !== 'vacio')
+  // Ponderado por créditos solo si todos los cursos con notas tienen créditos;
+  // si falta alguno, promedio simple (mezclar ambos daría un número engañoso)
+  const creditosDe = (c) => (Number(c.creditos) > 0 ? Number(c.creditos) : 0)
+  const faltanCreditos = conNotas.filter(c => !creditosDe(c)).length
+  const ponderado = conNotas.length > 0 && faltanCreditos === 0
+  const sumaCreditos = conNotas.reduce((acc, c) => acc + creditosDe(c), 0)
   const ciclo = {
     total: mios.length,
     conNotas: conNotas.length,
-    promedio: conNotas.length
-      ? conNotas.reduce((acc, c) => acc + estados[c.id].progreso.parcial, 0) / conNotas.length
-      : null,
+    promedio: !conNotas.length
+      ? null
+      : ponderado
+        ? conNotas.reduce((acc, c) => acc + estados[c.id].progreso.parcial * creditosDe(c), 0) / sumaCreditos
+        : conNotas.reduce((acc, c) => acc + estados[c.id].progreso.parcial, 0) / conNotas.length,
+    ponderado,
+    faltanCreditos,
+    // Créditos de todos los cursos marcados (con o sin notas)
+    creditos: mios.reduce((acc, c) => acc + creditosDe(c), 0),
     aprobando: conNotas.filter(c => ['ok', 'aprobado'].includes(estados[c.id].tipo)).length,
     riesgo: conNotas.filter(c => ['riesgo', 'jalado'].includes(estados[c.id].tipo)).length,
     sinNotas: mios.length - conNotas.length,

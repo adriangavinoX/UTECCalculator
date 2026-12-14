@@ -20,21 +20,25 @@ if (!curso) {
 // Texto SQL entre comillas simples
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`
 const carrera = [].concat(curso.carrera || [])
-const etiquetas = Array.isArray(curso.etiquetas) ? curso.etiquetas : null
 
-// Las etiquetas solo existen en backups hechos después de activarlas
-const conEtiquetas = etiquetas !== null
+// Columnas opcionales: solo existen en backups hechos después de activarlas
+const opcionales = []
+if (Array.isArray(curso.etiquetas)) opcionales.push(['etiquetas', `array[${curso.etiquetas.map(q).join(', ')}]::text[]`])
+if ('creditos' in curso) opcionales.push(['creditos', curso.creditos == null ? 'null' : String(Number(curso.creditos))])
+
+const cols = opcionales.map(([c]) => `, ${c}`).join('')
+const vals = opcionales.map(([, v]) => `,\n  ${v}`).join('')
+const sets = opcionales.map(([c]) => `,\n      ${c} = excluded.${c}`).join('')
+
 console.log(`-- Restaurar ${curso.id} (${curso.nombre}) desde ${archivo}
-insert into cursos (id, nombre, carrera, sistema${conEtiquetas ? ', etiquetas' : ''})
+insert into cursos (id, nombre, carrera, sistema${cols})
 values (
   ${q(curso.id)},
   ${q(curso.nombre)},
   array[${carrera.map(q).join(', ')}]::text[],
-  ${q(JSON.stringify(curso.sistema))}::jsonb${conEtiquetas ? `,
-  array[${etiquetas.map(q).join(', ')}]::text[]` : ''}
+  ${q(JSON.stringify(curso.sistema))}::jsonb${vals}
 )
 on conflict (id) do update
   set nombre = excluded.nombre,
       carrera = excluded.carrera,
-      sistema = excluded.sistema${conEtiquetas ? `,
-      etiquetas = excluded.etiquetas` : ''};`)
+      sistema = excluded.sistema${sets};`)

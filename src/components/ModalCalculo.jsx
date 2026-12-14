@@ -254,6 +254,11 @@ export const ModalCalculo = ({
                     <Lock className="w-3 h-3" /> Candado
                   </span>
                 )}
+                {curso.creditos > 0 && (
+                  <span className="text-xs font-medium text-foreground bg-muted rounded px-1.5 py-0.5">
+                    {curso.creditos} {Number(curso.creditos) === 1 ? 'crédito' : 'créditos'}
+                  </span>
+                )}
                 {carreras.length > 0 && <span className="text-xs text-muted-foreground">{carreras.join(' · ')}</span>}
               </div>
               <h2 className="m-0 text-2xl md:text-3xl leading-tight font-semibold tracking-tight text-foreground">{curso.nombre}</h2>
