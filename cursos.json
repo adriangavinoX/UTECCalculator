@@ -15,7 +15,8 @@
     "created_at": "2026-08-12T19:33:46.933134+00:00",
     "updated_at": "2026-08-12T19:33:46.933134+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CC1103",
@@ -63,7 +64,8 @@
     "created_at": "2026-06-13T00:47:00.125508+00:00",
     "updated_at": "2026-10-27T02:19:47.02743+00:00",
     "ciclo": 2,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CC1104",
@@ -79,7 +81,8 @@
     "created_at": "2026-06-30T19:31:35.62078+00:00",
     "updated_at": "2026-06-30T19:31:35.62078+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CC1105",
@@ -101,7 +104,8 @@
     "created_at": "2026-06-13T00:47:00.125508+00:00",
     "updated_at": "2026-06-13T00:47:00.125508+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CC2101",
@@ -147,7 +151,8 @@
     "ciclo": null,
     "etiquetas": [
       "edo"
-    ]
+    ],
+    "creditos": null
   },
   {
     "id": "CC2104",
@@ -197,7 +202,8 @@
     "created_at": "2026-06-13T21:54:28.981988+00:00",
     "updated_at": "2026-11-24T21:40:42.06716+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CC6101",
@@ -216,7 +222,8 @@
     "created_at": "2026-09-17T01:44:02.569289+00:00",
     "updated_at": "2026-09-17T01:44:02.569289+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CS1022",
@@ -262,12 +269,13 @@
     },
     "created_by": null,
     "created_at": "2026-06-13T00:47:00.125508+00:00",
-    "updated_at": "2026-11-25T00:01:55.104848+00:00",
+    "updated_at": "2026-12-14T01:35:09.307451+00:00",
     "ciclo": null,
     "etiquetas": [
       "chiscretas",
       "mates"
-    ]
+    ],
+    "creditos": 4
   },
   {
     "id": "CS1111",
@@ -278,15 +286,15 @@
         {
           "nombre": "Teoría",
           "sistema": {
-            "EF": 0.2,
-            "EP": 0.2
+            "EF": 0.25,
+            "EP": 0.25
           }
         },
         {
           "nombre": "Laboratorio",
           "sistema": {
             "C1": {
-              "peso": 0.2,
+              "peso": 0.15,
               "directa": true,
               "subNotas": {
                 "EC1": 0.333333,
@@ -297,7 +305,7 @@
             "P1": 0.1,
             "P2": 0.1,
             "EC2": {
-              "peso": 0.2,
+              "peso": 0.15,
               "directa": true,
               "subNotas": {
                 "EC4": 0.333333,
@@ -312,9 +320,10 @@
     },
     "created_by": null,
     "created_at": "2026-06-16T16:54:56.996539+00:00",
-    "updated_at": "2026-09-22T20:17:54.73943+00:00",
+    "updated_at": "2026-12-14T01:33:30.263966+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 4
   },
   {
     "id": "CS1112",
@@ -343,9 +352,10 @@
     },
     "created_by": null,
     "created_at": "2026-06-30T19:37:58.280118+00:00",
-    "updated_at": "2026-06-30T19:37:58.280118+00:00",
+    "updated_at": "2026-12-14T01:35:19.170451+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 4
   },
   {
     "id": "cs1273",
@@ -379,7 +389,8 @@
     "created_at": "2026-06-16T16:47:34.507404+00:00",
     "updated_at": "2026-06-16T16:47:34.507404+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CS2013",
@@ -410,9 +421,10 @@
     },
     "created_by": null,
     "created_at": "2026-06-13T00:47:00.125508+00:00",
-    "updated_at": "2026-06-13T15:13:48.454954+00:00",
+    "updated_at": "2026-12-14T01:35:22.027501+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 4
   },
   {
     "id": "CS2024",
@@ -438,11 +450,12 @@
     },
     "created_by": null,
     "created_at": "2026-08-12T14:01:47.802738+00:00",
-    "updated_at": "2026-11-26T18:48:10.332657+00:00",
+    "updated_at": "2026-12-14T01:34:43.380234+00:00",
     "ciclo": null,
     "etiquetas": [
       "teocomp"
-    ]
+    ],
+    "creditos": 4
   },
   {
     "id": "CS2031",
@@ -502,7 +515,8 @@
     "created_at": "2026-06-18T13:47:50.292892+00:00",
     "updated_at": "2026-07-06T00:24:01.920574+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CS2041",
@@ -557,9 +571,10 @@
     },
     "created_by": null,
     "created_at": "2026-06-13T00:47:00.125508+00:00",
-    "updated_at": "2026-11-13T13:53:03.090751+00:00",
+    "updated_at": "2026-12-14T01:34:52.85782+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 4
   },
   {
     "id": "CS3051",
@@ -577,9 +592,10 @@
     },
     "created_by": null,
     "created_at": "2026-11-12T00:18:21.972399+00:00",
-    "updated_at": "2026-11-12T00:18:21.972399+00:00",
+    "updated_at": "2026-12-14T01:34:49.388305+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 4
   },
   {
     "id": "CS3061",
@@ -597,7 +613,8 @@
     "created_at": "2026-10-13T14:24:19.972329+00:00",
     "updated_at": "2026-10-13T14:24:19.972329+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CS3212",
@@ -615,7 +632,8 @@
     "created_at": "2026-07-13T21:33:39.202149+00:00",
     "updated_at": "2026-07-13T21:33:39.202149+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "CS3P02",
@@ -644,9 +662,10 @@
     },
     "created_by": null,
     "created_at": "2026-06-16T17:00:10.365393+00:00",
-    "updated_at": "2026-06-16T17:00:10.365393+00:00",
+    "updated_at": "2026-12-14T01:34:32.228444+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 3
   },
   {
     "id": "CS6005",
@@ -673,12 +692,13 @@
     },
     "created_by": null,
     "created_at": "2026-09-17T01:45:31.81663+00:00",
-    "updated_at": "2026-11-25T20:17:14.878402+00:00",
+    "updated_at": "2026-12-14T01:35:11.909878+00:00",
     "ciclo": null,
     "etiquetas": [
       "chiscretas",
       "mates"
-    ]
+    ],
+    "creditos": 4
   },
   {
     "id": "HH2101",
@@ -692,9 +712,10 @@
     },
     "created_by": null,
     "created_at": "2026-10-16T20:18:30.945658+00:00",
-    "updated_at": "2026-10-16T20:18:30.945658+00:00",
+    "updated_at": "2026-12-14T01:34:36.858265+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 3
   },
   {
     "id": "HH3101",
@@ -706,9 +727,10 @@
     },
     "created_by": null,
     "created_at": "2026-11-24T22:27:52.530313+00:00",
-    "updated_at": "2026-11-24T22:27:52.530313+00:00",
+    "updated_at": "2026-12-14T01:33:33.775268+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 3
   },
   {
     "id": "HH5101",
@@ -724,7 +746,8 @@
     "created_at": "2026-06-13T21:45:11.810012+00:00",
     "updated_at": "2026-06-13T21:45:11.810012+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "ME2013",
@@ -754,7 +777,8 @@
     "created_at": "2026-06-17T14:52:15.462479+00:00",
     "updated_at": "2026-06-17T14:52:15.462479+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": null
   },
   {
     "id": "PI2202",
@@ -769,9 +793,10 @@
     },
     "created_by": null,
     "created_at": "2026-06-13T15:02:27.623678+00:00",
-    "updated_at": "2026-08-10T15:20:20.550919+00:00",
+    "updated_at": "2026-12-14T01:35:26.93867+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 3
   },
   {
     "id": "PI3103",
@@ -780,14 +805,15 @@
     "sistema": {
       "P1": 0.25,
       "P2": 0.35,
-      "EC1": 0.1333,
-      "EC2": 0.1333,
-      "EC3": 0.1333
+      "EC1": 0.13333,
+      "EC2": 0.13333,
+      "EC3": 0.13333
     },
     "created_by": null,
     "created_at": "2026-11-12T00:20:24.705701+00:00",
-    "updated_at": "2026-11-12T00:20:24.705701+00:00",
+    "updated_at": "2026-12-14T01:37:01.407524+00:00",
     "ciclo": null,
-    "etiquetas": []
+    "etiquetas": [],
+    "creditos": 3
   }
 ]
