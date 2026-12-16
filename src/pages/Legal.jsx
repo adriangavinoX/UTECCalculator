@@ -5,7 +5,7 @@ import { ThemeToggle } from '@/components/ThemeToggle'
 import { Footer } from '@/components/Footer'
 import { CONTACTO, RESPONSABLE } from '@/lib/legal'
 
-const ACTUALIZADO = '26 de octubre de 2026'
+const ACTUALIZADO = '16 de diciembre de 2026'
 
 const H2 = ({ children }) => <h2 className="text-lg font-semibold text-foreground mt-9 mb-2.5">{children}</h2>
 const P = ({ children }) => <p className="text-[15px] leading-relaxed text-foreground/85 mb-3">{children}</p>
